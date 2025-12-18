@@ -1,0 +1,16 @@
+---
+alwaysApply: true
+---
+# FSD
+
+“Feature Sliced Design” — an architectural design methodology for Front-End applications, a design approach where a product’s features are divided into separate, standalone components, or “slices.” Each slice is then designed and developed independently, allowing for greater flexibility, modularity, and scalability in the design process. This approach is often used in software development and can be applied to the design of web or mobile applications, as well as other types of software products.
+
+Recommended folder structure:
+
+└─ src/
+   ├─ app/       # Initializing application logic (entry points, providers, routing setup)
+   ├─ pages/     # Application pages (route-level components)
+   ├─ widgets/   # (Optional) Independent and self-contained blocks for pages
+   ├─ features/  # (Optional) User scenarios / feature flows
+   ├─ entities/  # (Optional) Business entities that domain logic operates on
+   └─ shared/    # Reused modules, non-business specific (UI kit, lib, hooks, configs)

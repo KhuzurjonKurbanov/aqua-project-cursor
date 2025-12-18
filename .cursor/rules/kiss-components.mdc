@@ -1,0 +1,28 @@
+---
+alwaysApply: false
+---
+## Component Development Rules (KISS Principle)
+
+Keep components simple. Avoid over-engineering and excessive flexibility.
+
+### ❌ AVOID:
+- Props that "might be useful someday" but aren't needed now
+- Generic callback props like `renderX`, `customX` unless truly necessary
+- Re-implementing what UI library already provides (e.g., don't write `getInitials()` if Chakra Avatar handles it)
+- Multiple ways to achieve the same thing (e.g., both `items` array AND `renderItems` callback)
+- Wrapping library components just to add styling that could be done inline
+
+### ✅ DO:
+- Check actual usage before adding props - verify it's needed in 2+ places
+- Trust library defaults instead of exposing every option as a prop
+- Hardcode values that are the same everywhere (e.g., placeholder text)
+- Start minimal: add props only when real requirements arise
+- Prefer composition over configuration
+
+### Before adding a new prop, ask:
+1. Is this prop used in more than one place?
+2. Does the library already handle this?
+3. Can this be hardcoded without losing functionality?
+4. Am I adding this "just in case" or for a real use case?
+
+Remember: You can always add props later. Removing them is a breaking change.
